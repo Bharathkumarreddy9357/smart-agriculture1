@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@source "../index.html";
+@source "./**/*.{js,jsx,ts,tsx}";
+
+@theme {
+  --color-agri-50: #f2f8f3;
+  --color-agri-100: #e1f0e4;
+  --color-agri-200: #c5e2cb;
+  --color-agri-300: #9ccaab;
+  --color-agri-400: #70ac81;
+  --color-agri-500: #4a8f5e;
+  --color-agri-600: #397449;
+  --color-agri-700: #2f5d3c;
+  --color-agri-800: #274b32;
+  --color-agri-900: #213f2b;
+  --color-agri-950: #102418;
+
+  --color-earth-50: #fdfbf7;
+  --color-earth-100: #f5efe6;
+  --color-earth-200: #e6d5c1;
+  --color-earth-300: #d4b898;
+  --color-earth-400: #be976d;
+  --color-earth-500: #a38059;
+  --color-earth-600: #8c603a;
+  --color-earth-700: #754b2d;
+  --color-earth-800: #603c24;
+  --color-earth-900: #4f321f;
+  --color-earth-950: #2a190e;
+
+  --font-outfit: "Outfit", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f7f9f7;
+  color: #1a221b;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Glassmorphism style cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(225, 240, 228, 0.5);
+}
+
+/* Custom Scrollbar for dashboard containers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5e2cb;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ccaab;
+}
