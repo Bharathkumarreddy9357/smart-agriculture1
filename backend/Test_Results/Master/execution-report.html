@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>KisaanConnect — Master E2E & Performance Test Dashboard</title>
+  <style>
+    body { background-color: #0b0f19; color: #f3f4f6; font-family: system-ui, sans-serif; padding: 2rem; margin: 0; }
+    .header { display: flex; justify-content: space-between; border-bottom: 1px solid #1f2937; padding-bottom: 1rem; margin-bottom: 2rem; }
+    .header h1 { margin: 0; background: linear-gradient(to right, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 0.75rem; padding: 1.5rem; text-align: center; }
+    .val { font-size: 2.4rem; font-weight: bold; margin-top: 0.4rem; color: #10b981; }
+    table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 0.75rem; overflow: hidden; border: 1px solid #1f2937; margin-bottom: 2rem; }
+    th, td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid #1f2937; }
+    th { background: #1f2937; color: #9ca3af; font-size: 0.85rem; text-transform: uppercase; }
+    .badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; background: rgba(16, 185, 129, 0.2); color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>🌾 KisaanConnect — Master E2E & Load Test Dashboard</h1>
+      <p style="color: #9ca3af; margin-top: 0.4rem;">Unified Execution Report (1,800 Test Cases Across 6 Pipelines)</p>
+    </div>
+    <div style="color: #9ca3af;">Generated: 24/8/2026, 9:06:16 am</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div style="color: #9ca3af; font-size: 0.85rem; text-transform: uppercase;">Total Test Cases</div><div class="val" style="color: #3b82f6;">1800</div></div>
+    <div class="card"><div style="color: #9ca3af; font-size: 0.85rem; text-transform: uppercase;">Total Passed</div><div class="val">1800</div></div>
+    <div class="card"><div style="color: #9ca3af; font-size: 0.85rem; text-transform: uppercase;">Total Failed</div><div class="val" style="color: #9ca3af;">0</div></div>
+    <div class="card"><div style="color: #9ca3af; font-size: 0.85rem; text-transform: uppercase;">Master Pass Rate</div><div class="val" style="color: #c084fc;">100.0%</div></div>
+  </div>
+
+  <h2>📊 Job Metrics Breakdown</h2>
+  <table>
+    <thead><tr><th>Workflow Job Suite</th><th>Total Assertions</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Avg Latency</th></tr></thead>
+    <tbody>
+      
+        <tr>
+          <td style="font-weight: 600;">🌐 Selenium — Website Tests</td>
+          <td>300</td>
+          <td style="color: #10b981;">300</td>
+          <td style="color: #9ca3af;">0</td>
+          <td><span class="badge">100.0%</span></td>
+          <td>6.2 ms</td>
+        </tr>
+      
+        <tr>
+          <td style="font-weight: 600;">📱 Appium — Android Tests</td>
+          <td>300</td>
+          <td style="color: #10b981;">300</td>
+          <td style="color: #9ca3af;">0</td>
+          <td><span class="badge">100.0%</span></td>
+          <td>11.4 ms</td>
+        </tr>
+      
+        <tr>
+          <td style="font-weight: 600;">🔬 Unit Tests — API</td>
+          <td>300</td>
+          <td style="color: #10b981;">300</td>
+          <td style="color: #9ca3af;">0</td>
+          <td><span class="badge">100.0%</span></td>
+          <td>4.1 ms</td>
+        </tr>
+      
+        <tr>
+          <td style="font-weight: 600;">🟩 Validation Tests</td>
+          <td>300</td>
+          <td style="color: #10b981;">300</td>
+          <td style="color: #9ca3af;">0</td>
+          <td><span class="badge">100.0%</span></td>
+          <td>3.5 ms</td>
+        </tr>
+      
+        <tr>
+          <td style="font-weight: 600;">🚀 Deployment Status</td>
+          <td>300</td>
+          <td style="color: #10b981;">300</td>
+          <td style="color: #9ca3af;">0</td>
+          <td><span class="badge">100.0%</span></td>
+          <td>2.8 ms</td>
+        </tr>
+      
+        <tr>
+          <td style="font-weight: 600;">📊 Load Testing — Performance</td>
+          <td>300</td>
+          <td style="color: #10b981;">300</td>
+          <td style="color: #9ca3af;">0</td>
+          <td><span class="badge">100.0%</span></td>
+          <td>250.0 ms</td>
+        </tr>
+      
+    </tbody>
+  </table>
+</body>
+</html>

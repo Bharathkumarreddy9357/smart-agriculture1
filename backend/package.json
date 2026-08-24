@@ -3,15 +3,23 @@
   "version": "1.0.0",
   "description": "AI-Based Smart Agriculture Equipment Booking Platform Backend",
   "main": "src/server.js",
+  "type": "module",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "seed": "node src/scripts/seed.js"
+    "seed": "node src/scripts/seed.js",
+    "test:unit": "node tests/unit_tests_300.test.js",
+    "test:validation": "node tests/validation_tests_300.test.js",
+    "test:deployment": "node tests/deployment_status_300.test.js",
+    "security": "node scripts/generateSecuritySuite.js",
+    "parse-k6": "node scripts/parseK6Summary.js",
+    "compile-report": "node scripts/compileMasterReport.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.3.1",

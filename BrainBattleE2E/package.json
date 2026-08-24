@@ -1,0 +1,14 @@
+{
+  "name": "brainbattle-e2e",
+  "version": "1.0.0",
+  "description": "Web E2E Selenium Test Suite and Security Scanner",
+  "main": "tests/selenium_web_300.test.js",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/selenium_web_300.test.js",
+    "security": "node scripts/generateWebSecuritySuite.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

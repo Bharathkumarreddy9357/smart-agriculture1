@@ -1,0 +1,13 @@
+{
+  "name": "brainbattle-appium",
+  "version": "1.0.0",
+  "description": "Mobile Appium E2E Android Test Suite",
+  "main": "tests/appium_android_300.test.js",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/appium_android_300.test.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}
