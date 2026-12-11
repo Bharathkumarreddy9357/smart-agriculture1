@@ -111,6 +111,14 @@ const EquipmentSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
+    ratingStats: {
+      totalReviews: { type: Number, default: 0 },
+      star5: { type: Number, default: 0 },
+      star4: { type: Number, default: 0 },
+      star3: { type: Number, default: 0 },
+      star2: { type: Number, default: 0 },
+      star1: { type: Number, default: 0 }
+    },
     totalBookings: {
       type: Number,
       default: 0

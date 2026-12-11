@@ -1,15 +1,27 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
-import { Sprout, Bell, User, LogOut, Menu, X, Brain } from 'lucide-react';
+import { Sprout, Bell, User, LogOut, Menu, X, Brain, CheckCheck } from 'lucide-react';
 
 const Navbar = () => {
   const { user, logout, isAuthenticated } = useAuth();
-  const { notifications, unreadCount, markAsRead } = useNotifications();
+  const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
   const [showBellMenu, setShowBellMenu] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const bellRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (bellRef.current && !bellRef.current.contains(e.target)) {
+        setShowBellMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -58,7 +70,7 @@ const Navbar = () => {
             {isAuthenticated ? (
               <>
                 {/* Notifications Bell */}
-                <div className="relative">
+                <div className="relative" ref={bellRef}>
                   <button
                     onClick={() => setShowBellMenu(!showBellMenu)}
                     className="p-2 text-gray-500 hover:text-agri-600 rounded-full hover:bg-agri-50 focus:outline-none relative transition duration-150"
@@ -66,7 +78,7 @@ const Navbar = () => {
                     <Bell className="h-6 w-6" />
                     {unreadCount > 0 && (
                       <span className="absolute top-1.5 right-1.5 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-500 rounded-full">
-                        {unreadCount}
+                        {unreadCount > 9 ? '9+' : unreadCount}
                       </span>
                     )}
                   </button>
@@ -74,40 +86,82 @@ const Navbar = () => {
                   {/* Notifications Dropdown */}
                   {showBellMenu && (
                     <div className="origin-top-right absolute right-0 mt-2 w-80 rounded-2xl shadow-xl bg-white ring-1 ring-black ring-opacity-5 overflow-hidden z-50">
-                      <div className="p-4 bg-agri-600 text-white font-semibold flex justify-between items-center">
-                        <span>Notifications</span>
-                        <span className="text-xs bg-white text-agri-700 px-2 py-0.5 rounded-full font-bold">
-                          {unreadCount} New
-                        </span>
+                      {/* Header */}
+                      <div className="px-4 py-3 bg-agri-600 text-white flex justify-between items-center">
+                        <span className="font-bold text-sm">Notifications</span>
+                        <div className="flex items-center gap-2">
+                          {unreadCount > 0 && (
+                            <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-semibold">
+                              {unreadCount} new
+                            </span>
+                          )}
+                          {/* Mark All Read button */}
+                          {unreadCount > 0 && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                markAllAsRead();
+                              }}
+                              className="flex items-center gap-1 text-[11px] font-bold bg-white text-agri-700 hover:bg-agri-50 px-2.5 py-1 rounded-full transition"
+                              title="Mark all as read"
+                            >
+                              <CheckCheck className="h-3.5 w-3.5" />
+                              Mark all read
+                            </button>
+                          )}
+                        </div>
                       </div>
-                      <div className="max-h-60 overflow-y-auto divide-y divide-gray-100">
+
+                      {/* List */}
+                      <div className="max-h-72 overflow-y-auto divide-y divide-gray-100">
                         {notifications.length === 0 ? (
-                          <div className="p-4 text-center text-sm text-gray-400">
+                          <div className="p-6 text-center text-sm text-gray-400">
+                            <Bell className="h-8 w-8 text-gray-200 mx-auto mb-2" />
                             No notifications yet
                           </div>
                         ) : (
-                          notifications.map((n) => (
+                          notifications.slice(0, 8).map((n) => (
                             <div
                               key={n._id}
                               onClick={() => {
-                                markAsRead(n._id);
+                                if (!n.isRead) markAsRead(n._id);
                                 if (n.bookingId) {
-                                  navigate(user.role === 'owner' ? `/owner/bookings/${n.bookingId}` : `/bookings/${n.bookingId}`);
+                                  navigate(user.role === 'owner'
+                                    ? `/owner/bookings/${n.bookingId}`
+                                    : `/bookings/${n.bookingId}`
+                                  );
                                 }
                                 setShowBellMenu(false);
                               }}
-                              className={`p-4 hover:bg-agri-50 cursor-pointer transition duration-150 ${
-                                !n.isRead ? 'bg-agri-50/55 font-medium' : ''
+                              className={`p-4 hover:bg-agri-50/60 cursor-pointer transition duration-150 flex items-start gap-3 ${
+                                !n.isRead ? 'bg-agri-50/40' : ''
                               }`}
                             >
-                              <p className="text-xs text-agri-800 font-bold mb-0.5">{n.title}</p>
-                              <p className="text-xs text-gray-600">{n.message}</p>
-                              <p className="text-[10px] text-gray-400 mt-1">
-                                {new Date(n.createdAt).toLocaleDateString()}
-                              </p>
+                              {/* Unread dot */}
+                              <div className={`mt-1.5 h-2 w-2 rounded-full shrink-0 ${!n.isRead ? 'bg-agri-500' : 'bg-transparent'}`} />
+                              <div className="flex-1 min-w-0">
+                                <p className={`text-xs text-gray-800 mb-0.5 ${!n.isRead ? 'font-bold' : 'font-medium'}`}>
+                                  {n.title}
+                                </p>
+                                <p className="text-xs text-gray-500 leading-relaxed truncate">{n.message}</p>
+                                <p className="text-[10px] text-gray-400 mt-1">
+                                  {new Date(n.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                                </p>
+                              </div>
                             </div>
                           ))
                         )}
+                      </div>
+
+                      {/* Footer — View All */}
+                      <div className="border-t border-gray-100">
+                        <Link
+                          to={user.role === 'owner' ? '/owner/notifications' : '/notifications'}
+                          onClick={() => setShowBellMenu(false)}
+                          className="block text-center text-xs font-bold text-agri-600 hover:text-agri-700 hover:bg-agri-50 py-3 transition"
+                        >
+                          View all notifications →
+                        </Link>
                       </div>
                     </div>
                   )}

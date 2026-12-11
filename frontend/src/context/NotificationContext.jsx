@@ -48,6 +48,18 @@ export const NotificationProvider = ({ children }) => {
     }
   };
 
+  const markAllAsRead = async () => {
+    try {
+      const res = await api.patch('/notifications/read-all');
+      if (res.data.success) {
+        setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+        setUnreadCount(0);
+      }
+    } catch (err) {
+      console.error('Failed to mark all notifications as read:', err);
+    }
+  };
+
   return (
     <NotificationContext.Provider
       value={{
@@ -55,6 +67,7 @@ export const NotificationProvider = ({ children }) => {
         unreadCount,
         fetchNotifications,
         markAsRead,
+        markAllAsRead,
       }}
     >
       {children}

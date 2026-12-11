@@ -26,6 +26,7 @@ import FarmerBookings from './pages/FarmerBookings';
 import BookingDetails from './pages/BookingDetails';
 import FavoritesPage from './pages/FavoritesPage';
 import NotificationsPage from './pages/NotificationsPage';
+import FeedbackRatingsPage from './pages/FeedbackRatingsPage';
 
 // Owner Pages
 import OwnerDashboard from './pages/OwnerDashboard';
@@ -35,6 +36,7 @@ import OwnerBookings from './pages/OwnerBookings';
 import OwnerBookingDetails from './pages/OwnerBookingDetails';
 import OwnerEarnings from './pages/OwnerEarnings';
 import OwnerProfile from './pages/OwnerProfile';
+import OwnerReviewsPage from './pages/OwnerReviewsPage';
 
 // Admin Pages
 import AdminDashboard from './pages/AdminDashboard';
@@ -146,7 +148,7 @@ function App() {
               />
               <Route
                 path="/notifications"
-                element={<LayoutWrapper component={NotificationsPage} useSidebar={true} allowedRoles={['farmer']} />}
+                element={<LayoutWrapper component={NotificationsPage} useSidebar={true} allowedRoles={['farmer', 'owner']} />}
               />
 
               {/* Owner Protected Routes */}
@@ -177,6 +179,14 @@ function App() {
               <Route
                 path="/owner/earnings"
                 element={<LayoutWrapper component={OwnerEarnings} useSidebar={true} allowedRoles={['owner']} />}
+              />
+              <Route
+                path="/owner/reviews"
+                element={<LayoutWrapper component={OwnerReviewsPage} useSidebar={true} allowedRoles={['owner']} />}
+              />
+              <Route
+                path="/owner/notifications"
+                element={<LayoutWrapper component={NotificationsPage} useSidebar={true} allowedRoles={['owner']} />}
               />
               <Route
                 path="/owner/profile"

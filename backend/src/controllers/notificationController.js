@@ -29,7 +29,6 @@ exports.markAsRead = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Notification not found' });
     }
 
-    // Verify ownership
     if (notification.userId.toString() !== req.user.id) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
@@ -41,6 +40,25 @@ exports.markAsRead = async (req, res, next) => {
       success: true,
       message: 'Notification marked as read',
       data: notification
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Mark ALL notifications as read
+// @route   PATCH /api/notifications/read-all
+// @access  Private
+exports.markAllAsRead = async (req, res, next) => {
+  try {
+    await Notification.updateMany(
+      { userId: req.user.id, isRead: false },
+      { $set: { isRead: true } }
+    );
+
+    res.json({
+      success: true,
+      message: 'All notifications marked as read'
     });
   } catch (error) {
     next(error);

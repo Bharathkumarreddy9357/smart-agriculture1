@@ -14,7 +14,7 @@ const FarmerProfileSchema = new mongoose.Schema(
     },
     landSize: {
       type: Number,
-      required: [true, 'Please add land size']
+      default: 0
     },
     landUnit: {
       type: String,

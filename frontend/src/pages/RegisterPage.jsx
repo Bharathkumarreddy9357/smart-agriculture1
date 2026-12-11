@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Sprout, User, Mail, Lock, Phone, MapPin, AlertCircle, RefreshCw } from 'lucide-react';
+import { Sprout, User, Mail, Lock, Phone, MapPin, AlertCircle, RefreshCw, CheckCircle } from 'lucide-react';
 
 const RegisterPage = () => {
   const [name, setName] = useState('');
@@ -12,6 +12,7 @@ const RegisterPage = () => {
   const [location, setLocation] = useState('');
   const [coordinates, setCoordinates] = useState('[80.00, 13.15]'); // default dummy coordinates
   const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -49,7 +50,10 @@ const RegisterPage = () => {
     setIsSubmitting(false);
 
     if (result.success) {
-      navigate('/dashboard');
+      setSuccessMsg('Account created successfully! Redirecting to login...');
+      setTimeout(() => {
+        navigate('/login');
+      }, 2000);
     } else {
       setErrorMsg(result.message);
     }
@@ -75,6 +79,13 @@ const RegisterPage = () => {
           <div className="bg-red-50 border border-red-100 text-red-700 p-4 rounded-2xl flex items-start space-x-2 text-sm">
             <AlertCircle className="h-5 w-5 shrink-0 text-red-500" />
             <span>{errorMsg}</span>
+          </div>
+        )}
+
+        {successMsg && (
+          <div className="bg-green-50 border border-green-100 text-green-700 p-4 rounded-2xl flex items-start space-x-2 text-sm">
+            <CheckCircle className="h-5 w-5 shrink-0 text-green-500" />
+            <span>{successMsg}</span>
           </div>
         )}
 

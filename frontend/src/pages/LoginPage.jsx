@@ -20,21 +20,14 @@ const LoginPage = () => {
     setIsSubmitting(false);
 
     if (result.success) {
-      // Fetch me and determine redirect
-      // For simplicity, let's read the role from the stored token or user object.
-      // The context update will trigger redirection or reload, but we can navigate manually here:
-      const token = localStorage.getItem('gpcu_token');
-      if (token) {
-        // Quick decode or read from response user role
-        // For security we use context state
-        // Let's decode or simply fetch user object
-        try {
-          const authMe = await login(email, password); // Context API handles state
-          // To be safe, wait a split second for state to update, or trigger manual routing based on API response data
-          // Actually, our login function returns result. We can get user from AuthContext or api response
-        } catch {}
+      const role = result.user?.role;
+      if (role === 'admin') {
+        navigate('/admin/dashboard');
+      } else if (role === 'owner') {
+        navigate('/owner/dashboard');
+      } else {
+        navigate('/dashboard');
       }
-      navigate('/dashboard'); // fall through, AuthRoute will auto-route to proper dashboard or we handle it in Router
     } else {
       setErrorMsg(result.message);
     }
@@ -49,9 +42,10 @@ const LoginPage = () => {
     const result = await login(roleEmail, 'Password123!');
     setIsSubmitting(false);
     if (result.success) {
-      if (roleEmail.includes('admin')) {
+      const role = result.user?.role;
+      if (role === 'admin') {
         navigate('/admin/dashboard');
-      } else if (roleEmail.includes('owner')) {
+      } else if (role === 'owner') {
         navigate('/owner/dashboard');
       } else {
         navigate('/dashboard');

@@ -57,12 +57,12 @@ export const AuthProvider = ({ children }) => {
       if (res.data.success) {
         localStorage.setItem('gpcu_token', res.data.token);
         setUser(res.data.user);
-        
         if (res.data.user.role === 'farmer') {
           await fetchFarmerProfile();
         }
-        return { success: true };
+        return { success: true, user: res.data.user };
       }
+      return { success: false, message: res.data.message || 'Login failed.' };
     } catch (err) {
       return {
         success: false,
@@ -78,14 +78,10 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await api.post('/auth/register', userData);
       if (res.data.success) {
-        localStorage.setItem('gpcu_token', res.data.token);
-        setUser(res.data.user);
-        
-        if (res.data.user.role === 'farmer') {
-          await fetchFarmerProfile();
-        }
+        // Do NOT auto-login — user must log in manually after registration
         return { success: true };
       }
+      return { success: false, message: res.data.message || 'Registration failed.' };
     } catch (err) {
       return {
         success: false,
@@ -116,6 +112,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const updateUserProfile = async ({ name, phone }) => {
+    try {
+      const res = await api.put('/auth/profile', { name, phone });
+      if (res.data.success) {
+        setUser(res.data.user);
+        return { success: true };
+      }
+      return { success: false, message: res.data.message || 'Failed to update.' };
+    } catch (err) {
+      return {
+        success: false,
+        message: err.response?.data?.message || 'Failed to update profile.'
+      };
+    }
+  };
+
   const logout = () => {
     localStorage.removeItem('gpcu_token');
     setUser(null);
@@ -131,6 +143,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         updateFarmer,
+        updateUserProfile,
         logout,
         isAuthenticated: !!user,
         isFarmer: user?.role === 'farmer',
